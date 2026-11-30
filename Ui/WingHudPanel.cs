@@ -21,6 +21,8 @@ namespace WingCommand
 
         private RectTransform root;
         private Canvas canvas;
+        private CombatHUD canvasOf;
+        private Vector2 placedAt = new Vector2(float.NaN, float.NaN);
         private Image background;
         private TMP_Text title, autopilot;
         private readonly TMP_Text[] rows = new TMP_Text[FormationCatalog.MaxSlots];
@@ -45,15 +47,26 @@ namespace WingCommand
                 if (root != null && root.gameObject.activeSelf) root.gameObject.SetActive(false);
                 return;
             }
-            Canvas c = hud.GetComponentInParent<Canvas>();
-            if (c == null) return;
-            if (root == null || canvas != c)
+            // The HUD's canvas is looked up when the HUD changes (or the strip is lost), not every frame.
+            if (!ReferenceEquals(hud, canvasOf) || root == null || canvas == null)
             {
-                Reset();
-                Build(hud, c);
+                Canvas c = hud.GetComponentInParent<Canvas>();
+                if (c == null) return;
+                canvasOf = hud;
+                if (root == null || canvas != c)
+                {
+                    Reset();
+                    canvasOf = hud;
+                    Build(hud, c);
+                }
             }
             if (!root.gameObject.activeSelf) root.gameObject.SetActive(true);
-            root.anchoredPosition = new Vector2(24f + Plugin.Settings.HudX.Value, 180f + Plugin.Settings.HudY.Value);
+            var at = new Vector2(24f + Plugin.Settings.HudX.Value, 180f + Plugin.Settings.HudY.Value);
+            if (at != placedAt)
+            {
+                placedAt = at;
+                root.anchoredPosition = at;
+            }
             if (Time.unscaledTime < nextRefresh) return;
             nextRefresh = Time.unscaledTime + 0.2f;
             Refresh(wing, ap);
@@ -119,6 +132,8 @@ namespace WingCommand
             if (root != null) Object.Destroy(root.gameObject);
             root = null;
             canvas = null;
+            canvasOf = null;
+            placedAt = new Vector2(float.NaN, float.NaN);
             nextRefresh = 0f;
         }
     }

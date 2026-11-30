@@ -95,8 +95,9 @@ namespace WingCommand
                 new ConfigurationManagerAttributes { Browsable = false }));
 
             Mode = c.Bind("AI", "Mode", WingMode.Smart, new ConfigDescription(
-                "Smart runs the full AI. Performance halves guidance rate and decision cadence for AI-led " +
-                "wings (player-led formations always run at full rate). Applies at the next mission start.",
+                "Smart runs the full AI. Performance trims host CPU: no target-spread re-scoring for engaged members, " +
+                "standing-fire and contact scans 2.5x less often, no chatter-class radio, and WMC/map/marker refresh " +
+                "2.5x slower. Formation flying and missile defence are unchanged. Applies at the next mission start.",
                 null, new ConfigurationManagerAttributes { Order = 100 }));
 
             DefaultFormation = c.Bind("Wing", "DefaultFormation", "finger-four-right", new ConfigDescription(

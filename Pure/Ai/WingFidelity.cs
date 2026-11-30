@@ -46,10 +46,11 @@ namespace WingCommand
         /// <summary>Enable native target-search deconfliction, a significant host cost.</summary>
         public static bool Deconfliction => Full && !WingFrameGate.Recovering;
 
-        /// <summary>Allow station-keeping opportunity target scans and fire.</summary>
+        /// <summary>Station-keeping opportunity scans at full rate (Performance mode checks every
+        /// <see cref="IntervalScale"/> times as long; the fire itself is unchanged).</summary>
         public static bool OpportunityFire => Full;
 
-        /// <summary>Enable noncritical calls and ambient banter.</summary>
+        /// <summary>Enable noncritical calls and ambient banter (chatter-class radio lines).</summary>
         public static bool RichChatter => Full && !WingFrameGate.Recovering;
 
         /// <summary>Expose manoeuvre commands and menu.</summary>

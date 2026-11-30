@@ -112,7 +112,7 @@ namespace WingCommand
         /// <summary>After the member's flight step: a missile from the slot when the doctrine allows one (spec M5 §8.2).</summary>
         private void FireFromSlot(WingMember m, float dt)
         {
-            if (!m.Cadence.Due(dt, m.Perks.IntervalScale)) return;
+            if (!m.Cadence.Due(dt, m.Perks.IntervalScale, WingFidelity.OpportunityFire ? 1f : WingFidelity.IntervalScale)) return;
             m.StandingTarget = null;
             if (m.Engaged || m.Recovery != null || m.OnGround || m.Released || !HoldsFormation(m.Brain.Mind.Current)) return;
             WingDoctrine doctrine = DoctrineFor(m);

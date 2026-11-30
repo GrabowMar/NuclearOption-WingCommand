@@ -88,7 +88,7 @@ namespace WingCommand
                 string name = call.Name == "WINCHESTER" ? RadioCalls.WinchesterLine(Plugin.Settings.AfterWinchester.Value) : call.Name;
                 Say(speaker, call.Class, name, detail, call.WingWide, now);
             }
-            if ((contactClock += dt) >= 1f)
+            if ((contactClock += dt) >= WingFidelity.Interval(1f))
             {
                 contactClock = 0f;
                 CallContacts(wing, now);
@@ -183,7 +183,7 @@ namespace WingCommand
         private bool Enqueue(WingMember speaker, RadioClass cls, string key, string text, bool wingWide, float now, bool answer = false)
         {
             RadioLevel level = Plugin.Settings.Radio.Value;
-            if (level == RadioLevel.Off || (level == RadioLevel.Essential && cls == RadioClass.Chatter)) return false;
+            if (level == RadioLevel.Off || (cls == RadioClass.Chatter && (level == RadioLevel.Essential || !WingFidelity.RichChatter))) return false;
             WingPilot pilot = WingPilotRoster.Of(speaker);
             string who = pilot != null && !string.IsNullOrEmpty(pilot.Callsign) ? pilot.Callsign : "#" + speaker.Number;
             return Queue.Enqueue(new RadioLine

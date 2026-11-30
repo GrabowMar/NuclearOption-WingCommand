@@ -26,6 +26,8 @@ namespace WingCommand
         {
             if (!(searcher is Aircraft a) || stationList == null || WingService.Instance == null) return;
             WingService wing = WingService.Instance;
+            // Every AI aircraft in the mission searches through here: anything not in the wing leaves before any work.
+            if (!wing.IsMember(a)) return;
             if (!confirmed && ReferenceEquals(stationList, filtered))
             {
                 // weapons-radar.md E: that the postfix sees the prefix's list is Harmony's standard behaviour; logged once.
@@ -36,7 +38,8 @@ namespace WingCommand
             if (target == null)
             {
                 // Fighting on its own choice: spread off the others' and the player's targets (spec M5 §6.4).
-                if (__result.target != null) wing.Spread(a, stationList, ref __result);
+                // Performance mode (and the frames after a hitch) skip the re-score: it analyses every track for every station.
+                if (__result.target != null && WingFidelity.Deconfliction) wing.Spread(a, stationList, ref __result);
                 wing.Veto(a, ref __result);
                 return;
             }

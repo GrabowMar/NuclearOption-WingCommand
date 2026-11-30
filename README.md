@@ -470,7 +470,7 @@ other developer tools.
 
 | Section | Setting | Default | Purpose |
 |---|---|---:|---|
-| AI | `Mode` | `Smart` | `Smart` runs the full AI; `Performance` halves guidance rate and decision cadence for AI-led wings (player-led formations always run at full rate). Applies at the next mission start. |
+| AI | `Mode` | `Smart` | `Smart` runs the full AI; `Performance` trims host CPU: no target-spread re-scoring for engaged members, standing-fire and contact scans 2.5× less often, no chatter-class radio, and WMC/map/marker refresh 2.5× slower. Formation flying and missile defence are unchanged. Applies at the next mission start. |
 | Wing | `DefaultFormation` | `finger-four-right` | Formation a new wing flies: an id from `formations.json` (e.g. `finger-four-right`, `combat-spread`). |
 | Wing | `DefaultSpacing` | `Standard` | Spacing a new wing flies: Close 40 m, Standard 80 m, Open 160 m, Spread 350 m (clamped to the shape). |
 | Wing | `MaxWingmen` | `3` | Most wingmen you can call (host only), `1`–`3`. |

@@ -65,6 +65,15 @@ namespace WingCommand.PureTests
         }
 
         [Fact]
+        public void PerformanceModeChecksLessOften()
+        {
+            var c = new FireCadence();
+            Assert.False(c.Due(0.5f, 1f, 2.5f));
+            Assert.False(c.Due(0.5f, 1f, 2.5f));
+            Assert.True(c.Due(0.25f, 1f, 2.5f));    // 1.25 s = 2.5 × 0.5 s
+        }
+
+        [Fact]
         public void TheCadenceChecksTwiceASecondAndFiresAtMostEveryFourSeconds()
         {
             var c = new FireCadence();
