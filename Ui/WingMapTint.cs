@@ -14,6 +14,10 @@ namespace WingCommand
         private static readonly AccessTools.FieldRef<MapIcon, bool> nativeSelected =
             AccessTools.FieldRefAccess<MapIcon, bool>("isSelected");
 
+        internal static readonly MethodInfo UnitRepaintMethod = UnitMapIconRepaint.Resolve(typeof(UnitMapIcon));
+        private static readonly Action<UnitMapIcon> repaintUnit =
+            (Action<UnitMapIcon>)Delegate.CreateDelegate(typeof(Action<UnitMapIcon>), UnitRepaintMethod);
+
         /// <summary>Refresh map identity for one unit.</summary>
         public static void Refresh(Unit unit)
         {
@@ -25,7 +29,7 @@ namespace WingCommand
                 {
                     // Use the unit repaint path to preserve native filter dimming and player
                     // highlighting; base MapIcon.UpdateColor omits them.
-                    icon.UnitMapIcon_UpdateColor();
+                    repaintUnit(icon);
                     Apply(icon);
                 }
             }
@@ -103,7 +107,7 @@ namespace WingCommand
             private static IEnumerable<MethodBase> TargetMethods()
             {
                 yield return AccessTools.Method(typeof(MapIcon), nameof(MapIcon.UpdateColor));
-                yield return AccessTools.Method(typeof(UnitMapIcon), nameof(UnitMapIcon.UnitMapIcon_UpdateColor));
+                yield return UnitRepaintMethod;
                 yield return AccessTools.Method(typeof(UnitMapIcon), nameof(UnitMapIcon.SetIcon));
                 yield return AccessTools.Method(typeof(UnitMapIcon), nameof(UnitMapIcon.UpdateIcon));
             }

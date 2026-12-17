@@ -162,6 +162,7 @@ namespace WingCommand
                 "RadialMenuAction.AllowedOnAircraft",
                 "RadialMenuAction.TriggerAction",
                 "MapIcon.UpdateColor",
+                "UnitMapIcon." + WingMapTint.UnitRepaintMethod.Name,
                 "UnitMapIcon.UpdateIcon",
                 "HUDUnitMarker.UpdateColor",
                 "AIPilotCombatModes.EnterState",
